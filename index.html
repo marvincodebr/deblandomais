@@ -321,7 +321,94 @@
             <img title="Deblando Mais Som" src="img/mais-som.png" alt="" class="logo-code"></img>
             <p style="margin-top: 0; margin-bottom: 0;">Deblando Mais Som &copy; - 2025 Todos os direitos reservados.</p>
             <p class="estado">Brasília - DF</p>
-            <a class="footer-politica" href="politica-privacidade.html">Política de Privacidade.</a>
+            <div id="dm-cookie-banner" class="dm-cookie-banner" role="dialog" aria-label="Preferências de cookies" aria-live="polite">
+            <div class="dm-cookie-content">
+               <div class="dm-cookie-icon"></div>
+               <div class="dm-cookie-info">
+                  <h3>Privacidade e cookies</h3>
+                  <p>
+                  Utilizamos cookies necessários para o funcionamento do site.
+                  Com sua autorização, também poderemos utilizar cookies de
+                  análise e publicidade para melhorar sua experiência.
+                  Você pode alterar suas preferências quando quiser.
+                  </p>
+                  <a href="politica-privacidade.html">
+                  Política de Privacidade
+                  </a>
+               </div>
+               <div class="dm-cookie-actions">
+                  <button id="dm-cookie-reject" class="dm-cookie-btn dm-cookie-outline">
+                  Recusar opcionais
+                  </button>
+                  <button id="dm-cookie-settings" class="dm-cookie-btn dm-cookie-outline">
+                  Personalizar
+                  </button>
+                  <button id="dm-cookie-accept" class="dm-cookie-btn dm-cookie-primary">
+                  Aceitar todos
+                  </button>
+               </div>
+            </div>
+            </div>
+
+            <!-- PAINEL DE PERSONALIZAÇÃO -->
+            <div id="dm-cookie-modal" class="dm-cookie-modal" role="dialog"
+               aria-modal="true" aria-labelledby="dm-cookie-modal-title" hidden>
+            <div class="dm-cookie-panel">
+               <button class="dm-cookie-close" id="dm-cookie-close" aria-label="Fechar">
+                  &times;
+               </button>
+
+               <h2 id="dm-cookie-modal-title">Preferências de cookies</h2>
+               <p>
+                  Escolha quais categorias de cookies você permite utilizar.
+                  Os cookies necessários não podem ser desativados, pois garantem
+                  o funcionamento básico do site.
+               </p>
+
+               <div class="dm-cookie-category">
+                  <div>
+                  <strong>Necessários</strong>
+                  <p>Essenciais para o funcionamento e segurança do site.</p>
+                  </div>
+                  <span class="dm-cookie-required">Sempre ativos</span>
+               </div>
+
+               <div class="dm-cookie-category">
+                  <div>
+                  <strong>Estatísticas e análise</strong>
+                  <p>Ajudam a entender como os visitantes utilizam o site.</p>
+                  </div>
+                  <label class="dm-cookie-switch">
+                  <input type="checkbox" id="dm-cookie-analytics">
+                  <span></span>
+                  </label>
+               </div>
+
+               <div class="dm-cookie-category">
+                  <div>
+                  <strong>Marketing e publicidade</strong>
+                  <p>Permitem medir campanhas e apresentar anúncios relevantes.</p>
+                  </div>
+                  <label class="dm-cookie-switch">
+                  <input type="checkbox" id="dm-cookie-marketing">
+                  <span></span>
+                  </label>
+               </div>
+
+               <button id="dm-cookie-save" class="dm-cookie-btn dm-cookie-primary dm-cookie-save">
+                  Salvar minhas preferências
+               </button>
+
+               <a href="politica-privacidade.html" class="dm-cookie-policy">
+                  Consultar Política de Privacidade
+               </a>
+            </div>
+         </div>
+
+            <!-- BOTÃO PERMANENTE PARA ALTERAR PREFERÊNCIAS -->
+            <button id="dm-cookie-reopen" class="dm-cookie-reopen" hidden>
+            Preferências de cookies
+            </button>
          </div>
       </footer>
 
