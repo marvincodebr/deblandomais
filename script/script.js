@@ -328,16 +328,134 @@ document.querySelector('.carrossel').addEventListener('mouseleave', () => autoSl
 
 
 // COOKIES INÍCIO 🟢
-function acceptCookies() {
-    localStorage.setItem("cookiesAccepted", "true");
-    document.getElementById("cookieBanner").style.display = "none";
-}
+(function () {
+  "use strict";
 
-window.onload = function() {
-    if (!localStorage.getItem("cookiesAccepted")) {
-        document.getElementById("cookieBanner").style.display = "block";
+  const KEY = "dm_cookie_consent";
+  const banner = document.getElementById("dm-cookie-banner");
+  const modal = document.getElementById("dm-cookie-modal");
+  const reopen = document.getElementById("dm-cookie-reopen");
+
+  const analytics = document.getElementById("dm-cookie-analytics");
+  const marketing = document.getElementById("dm-cookie-marketing");
+
+  function getConsent() {
+    try {
+      return JSON.parse(localStorage.getItem(KEY));
+    } catch (e) {
+      return null;
     }
-}
+  }
+
+  function applyConsent(consent) {
+    // Disponibiliza as preferências para outros scripts do site.
+    window.DM_COOKIE_CONSENT = consent;
+
+    window.dispatchEvent(new CustomEvent("dmCookieConsentChanged", {
+      detail: consent
+    }));
+  }
+
+  function saveConsent(analyticsAllowed, marketingAllowed) {
+    const consent = {
+      necessary: true,
+      analytics: !!analyticsAllowed,
+      marketing: !!marketingAllowed,
+      updatedAt: new Date().toISOString(),
+      version: 1
+    };
+
+    try {
+      localStorage.setItem(KEY, JSON.stringify(consent));
+    } catch (e) {
+      console.error("Não foi possível salvar as preferências de cookies.");
+    }
+
+    applyConsent(consent);
+    banner.style.display = "none";
+    modal.hidden = true;
+    reopen.hidden = false;
+  }
+
+  function showBanner() {
+    banner.style.display = "block";
+    reopen.hidden = true;
+  }
+
+  function openSettings() {
+    const consent = getConsent();
+
+    analytics.checked = !!(consent && consent.analytics);
+    marketing.checked = !!(consent && consent.marketing);
+
+    modal.hidden = false;
+  }
+
+  function closeSettings() {
+    modal.hidden = true;
+
+    if (!getConsent()) {
+      showBanner();
+    } else {
+      reopen.hidden = false;
+    }
+  }
+
+  document.getElementById("dm-cookie-accept")
+    .addEventListener("click", function () {
+      saveConsent(true, true);
+    });
+
+  document.getElementById("dm-cookie-reject")
+    .addEventListener("click", function () {
+      saveConsent(false, false);
+    });
+
+  document.getElementById("dm-cookie-settings")
+    .addEventListener("click", openSettings);
+
+  document.getElementById("dm-cookie-save")
+    .addEventListener("click", function () {
+      saveConsent(analytics.checked, marketing.checked);
+    });
+
+  document.getElementById("dm-cookie-close")
+    .addEventListener("click", closeSettings);
+
+  reopen.addEventListener("click", openSettings);
+
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) closeSettings();
+  });
+
+  const existing = getConsent();
+
+  if (existing && existing.version === 1) {
+    applyConsent(existing);
+    banner.style.display = "none";
+    reopen.hidden = false;
+  } else {
+    showBanner();
+  }
+
+  // API para consultar o consentimento em outros scripts.
+  window.DMCookieConsent = {
+    get: getConsent,
+    has: function (category) {
+      const consent = getConsent();
+      return !!(consent && consent[category] === true);
+    },
+    openSettings: openSettings,
+    revoke: function () {
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+      window.DM_COOKIE_CONSENT = null;
+      showBanner();
+    }
+  };
+})();
+
 // COOKIES FIM 🔴
 
 
